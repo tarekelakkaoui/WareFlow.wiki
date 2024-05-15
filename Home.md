@@ -1,5 +1,29 @@
 _**Welcome to the WareFlow wiki!**_
 
+# UML Diagram
+![image](https://github.com/tarekelakkaoui/WareFlow/assets/114815688/39a5878d-a821-4276-a1d2-2edf43729443)
+
+
+
+## Notes on UML Diagram
+
+**Purpose of This Section:** This section is used to document any notes we might have on: 
+a) Noteworthy design decisions that we made.
+b) Factors (implementations) that we will have to account for in future deliverables.
+
+1. We must set the default password of the manager to "manager". This is left for the implementation.
+2. The username of a client or employee cannot be changed once created; we can use the "immutable" keyword. This is left for the implementation.
+3. We set name and phoneNumber as 'lazy' attributes because they are optional as per the description.
+4. For dates in the UML diagram, we leave their type as string as done in class despite there existing a Date class in Java utils.
+5. We don't use the player-role pattern to link User to (Manager, Employee, and Client) because we assume that if one person were to have multiple roles, they would have multiple accounts. This is reinforced by the fact that employee, manager, and client have different restrictions on username and password, meaning a user can't be all of them (or any two of them) at the same time. Allowing this would contradict these restrictions. Hence, we use a subclass, which does not allow this condition and yet does not limit our system.
+6. The alpha-numeric (a-z, A-Z, 0-9) restriction on employee username is to be dealt with in implementation.
+7. The reasons we leave the association between User and shipmentOrder rather than letting them be connected through the WareFlow system are as follows. **A)** We want to ensure that not two users can be associated to the creation of the same order, which may be possible through the system since the connection to the system is many (*) for both classes. **B)** Having this association is the safer choice and will not hurt in any case.
+8. The reason we include slot and area as classes and link them with a composition rather than having them as attributes is that having them as attributes is too simplistic and does not capture the part-whole nature and the tied lifecycles of the slot and area concepts.
+9. By linking SpecificContainer to strictly one slot, and knowing the slot corresponds to strictly one area (by the properties of composition), the system allows us to transitively determine also what area the SpecificContainer is in.
+10. The reason we embed itemType inside the Container class (which is then part of an abstraction-occurrence pattern) is that, as per the description, each container can only carry one type of item. The reason we don't use an enum for it is that, as per the description, "TV", "smartphone", and "clothes" are merely examples of itemTypes and are not exhaustive. This is indicated by the use of phrases like "such as" and "for example".
+
+
+
 # State Machine
 
 ![IMG_0471](https://github.com/tarekelakkaoui/WareFlow/assets/114815688/d67111fe-b686-472b-9d5a-24d1094da762)
@@ -75,30 +99,5 @@ This transition ensures that a shipment that is in its completed state and hasnâ
 
 _Please refer to **WareFlowStates.ump** for more implementation details. <br />_
 
-
-
-# Deliverable 1
-
-## UML Diagram
-![ECSE 223 Group 8 Deliverable 1 Final](https://github.com/McGill-ECSE223-Winter2024/ecse223-group-project-8/assets/121567317/f757032c-60ec-4eab-9db1-e3b432f8e22c)
-
-
-
-## Notes on UML Diagram
-
-**Purpose of This Section:** This section is used to document any notes we might have on: 
-a) Noteworthy design decisions that we made.
-b) Factors (implementations) that we will have to account for in future deliverables.
-
-1. We must set the default password of the manager to "manager". This is left for the implementation.
-2. The username of a client or employee cannot be changed once created; we can use the "immutable" keyword. This is left for the implementation.
-3. We set name and phoneNumber as 'lazy' attributes because they are optional as per the description.
-4. For dates in the UML diagram, we leave their type as string as done in class despite there existing a Date class in Java utils.
-5. We don't use the player-role pattern to link User to (Manager, Employee, and Client) because we assume that if one person were to have multiple roles, they would have multiple accounts. This is reinforced by the fact that employee, manager, and client have different restrictions on username and password, meaning a user can't be all of them (or any two of them) at the same time. Allowing this would contradict these restrictions. Hence, we use a subclass, which does not allow this condition and yet does not limit our system.
-6. The alpha-numeric (a-z, A-Z, 0-9) restriction on employee username is to be dealt with in implementation.
-7. The reasons we leave the association between User and shipmentOrder rather than letting them be connected through the WareFlow system are as follows. **A)** We want to ensure that not two users can be associated to the creation of the same order, which may be possible through the system since the connection to the system is many (*) for both classes. **B)** Having this association is the safer choice and will not hurt in any case.
-8. The reason we include slot and area as classes and link them with a composition rather than having them as attributes is that having them as attributes is too simplistic and does not capture the part-whole nature and the tied lifecycles of the slot and area concepts.
-9. By linking SpecificContainer to strictly one slot, and knowing the slot corresponds to strictly one area (by the properties of composition), the system allows us to transitively determine also what area the SpecificContainer is in.
-10. The reason we embed itemType inside the Container class (which is then part of an abstraction-occurrence pattern) is that, as per the description, each container can only carry one type of item. The reason we don't use an enum for it is that, as per the description, "TV", "smartphone", and "clothes" are merely examples of itemTypes and are not exhaustive. This is indicated by the use of phrases like "such as" and "for example".
 
 
