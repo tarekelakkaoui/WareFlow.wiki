@@ -4,8 +4,6 @@ _**Welcome to the WareFlow wiki!**_
 
 ![IMG_0471](https://github.com/tarekelakkaoui/WareFlow/assets/114815688/d67111fe-b686-472b-9d5a-24d1094da762)
 
-<img width="1014" alt="Screenshot 2024-04-02 at 2 49 05 PM" src="https://github.com/tarekelakkaoui/WareFlow/assets/114815688/78fe088f-21c8-4397-86a8-2a40e3b44ab2">
-
 ## Explanation of self loop transitions
 **Purpose of This Section:** This section is to list and explain the self loops of each state:
 
